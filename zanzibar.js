@@ -285,7 +285,7 @@ window.__ambientStats=()=>{const a=ambience.state.analyser;if(!a)return{rms:0,pe
 document.addEventListener('visibilitychange',()=>{last=performance.now();const ctx=ambience.state.ctx;if(ctx){if(document.hidden)ctx.suspend();else if(ambience.state.on)ctx.resume();}});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 const look=v(0,0,0),sunPos=v(0,0,0),skyTopC=new T.Color(),skyHorC=new T.Color(),sunColC=new T.Color(),nightSand=new T.Color('#15243a'),nightPalm=new T.Color('#22404a'),white=new T.Color('#ffffff');
-function animate(now){requestAnimationFrame(animate);if(document.hidden)return;const wallDt=Math.min((now-last)/1000,.5),dt=Math.min(wallDt,.15);last=now;if(!paused)elapsed+=dt;const c=chapters[chapter];
+function animate(now){requestAnimationFrame(animate);if(document.hidden)return;const wallDt=Math.max(0,Math.min((now-last)/1000,.5)),dt=Math.min(wallDt,.15);last=now;if(!paused)elapsed+=dt;const c=chapters[chapter];
 if(encountered&&encKind==='dhow'){const r2=sailor.rotation.y,qx=Math.sin(r2),qz=Math.cos(r2),hy=Math.atan2(-qx,-qz);const sd=camera.aspect<1?30:19,pt=camera.aspect<1?0:.16,ey=camera.aspect<1?1.6:2.6;encPos.set(sailor.position.x+qx*sd,sailor.position.y+ey,sailor.position.z+qz*sd);if(!down){let dy=hy-targetYaw;while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*Math.PI;targetYaw+=dy*Math.min(1,dt*1.6);}targetPitch+=(pt-targetPitch)*Math.min(1,dt*2);}
 camera.position.lerp(encountered&&encPos?encPos:c.pos,1-Math.exp(-wallDt*4));
 if(encountered&&encAim&&!down)easeAim(dt,encAim);
